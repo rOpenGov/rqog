@@ -16,11 +16,15 @@ Download the latest and archived datasets from the [Quality of
 Government Institute](https://www.gu.se/en/quality-government/qog-data)
 using the function `read_qog()`. See
 [`?read_qog`](http://ropengov.github.io/rqog/reference/read_qog.html)
-for help, [package
+for help and [package
 vignette](http://ropengov.github.io/rqog/articles/rqog_tutorial.html)
-for more examples and
-[shiny.vaphana.com/rqog_app](https://shiny.vaphana.com/rqog_app/) for
-interactive metadata shiny.
+for more examples.
+
+The package also contains a Shiny app (`run_app()`) for browsing
+metadata and data. It is available online at
+[app.vaphana.com/rqog](https://app.vaphana.com/rqog/). For a selection
+of web apps provided by the Quality of Government Institute itself, see
+[the QoG data page](https://www.gu.se/en/quality-government/qog-data).
 
 ## Installation
 
