@@ -1,6 +1,6 @@
 # rqog-package for R
 
-`compiled at` 2026-12-19 14:59:01.715792
+`compiled at` 2026-12-19 15:52:33.2417
 
 *Download data from the Quality of Government Institute data*
 
