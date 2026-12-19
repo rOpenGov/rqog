@@ -1,9 +1,9 @@
 # Metadata for 2022 Quality of Government institute OECD Data - time-series
 
-Generated automatically from spss-version of Quality of Government OECD
-data using `tidymetadata::create_metadata()` function. Formatted in
-tidy-format with row per each value of an indicator. Numeric indicators
-have a single row per indicator.
+Generated automatically from the SPSS (sav) version of Quality of
+Government OECD data using `tidymetadata::create_metadata()` function.
+Formatted in tidy-format with row per each value of an indicator.
+Numeric indicators have a single row per indicator.
 
 ## Usage
 
@@ -45,6 +45,9 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_basic_cs_2021`](meta_basic_cs_2021.md),
 [`meta_basic_cs_2022`](meta_basic_cs_2022.md),
 [`meta_basic_cs_2023`](meta_basic_cs_2023.md),
+[`meta_basic_cs_2024`](meta_basic_cs_2024.md),
+[`meta_basic_cs_2025`](meta_basic_cs_2025.md),
+[`meta_basic_cs_2026`](meta_basic_cs_2026.md),
 [`meta_basic_ts_2016`](meta_basic_ts_2016.md),
 [`meta_basic_ts_2017`](meta_basic_ts_2017.md),
 [`meta_basic_ts_2018`](meta_basic_ts_2018.md),
@@ -53,6 +56,9 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_basic_ts_2021`](meta_basic_ts_2021.md),
 [`meta_basic_ts_2022`](meta_basic_ts_2022.md),
 [`meta_basic_ts_2023`](meta_basic_ts_2023.md),
+[`meta_basic_ts_2024`](meta_basic_ts_2024.md),
+[`meta_basic_ts_2025`](meta_basic_ts_2025.md),
+[`meta_basic_ts_2026`](meta_basic_ts_2026.md),
 [`meta_oecd_cs_2016`](meta_oecd_cs_2016.md),
 [`meta_oecd_cs_2017`](meta_oecd_cs_2017.md),
 [`meta_oecd_cs_2018`](meta_oecd_cs_2018.md),
@@ -61,6 +67,9 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_oecd_cs_2021`](meta_oecd_cs_2021.md),
 [`meta_oecd_cs_2022`](meta_oecd_cs_2022.md),
 [`meta_oecd_cs_2023`](meta_oecd_cs_2023.md),
+[`meta_oecd_cs_2024`](meta_oecd_cs_2024.md),
+[`meta_oecd_cs_2025`](meta_oecd_cs_2025.md),
+[`meta_oecd_cs_2026`](meta_oecd_cs_2026.md),
 [`meta_oecd_ts_2016`](meta_oecd_ts_2016.md),
 [`meta_oecd_ts_2017`](meta_oecd_ts_2017.md),
 [`meta_oecd_ts_2018`](meta_oecd_ts_2018.md),
@@ -68,6 +77,9 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_oecd_ts_2020`](meta_oecd_ts_2020.md),
 [`meta_oecd_ts_2021`](meta_oecd_ts_2021.md),
 [`meta_oecd_ts_2023`](meta_oecd_ts_2023.md),
+[`meta_oecd_ts_2024`](meta_oecd_ts_2024.md),
+[`meta_oecd_ts_2025`](meta_oecd_ts_2025.md),
+[`meta_oecd_ts_2026`](meta_oecd_ts_2026.md),
 [`meta_std_cs_2016`](meta_std_cs_2016.md),
 [`meta_std_cs_2017`](meta_std_cs_2017.md),
 [`meta_std_cs_2018`](meta_std_cs_2018.md),
@@ -76,6 +88,9 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_std_cs_2021`](meta_std_cs_2021.md),
 [`meta_std_cs_2022`](meta_std_cs_2022.md),
 [`meta_std_cs_2023`](meta_std_cs_2023.md),
+[`meta_std_cs_2024`](meta_std_cs_2024.md),
+[`meta_std_cs_2025`](meta_std_cs_2025.md),
+[`meta_std_cs_2026`](meta_std_cs_2026.md),
 [`meta_std_ts_2016`](meta_std_ts_2016.md),
 [`meta_std_ts_2017`](meta_std_ts_2017.md),
 [`meta_std_ts_2018`](meta_std_ts_2018.md),
@@ -83,4 +98,7 @@ Other datasets: [`meta_basic_cs_2016`](meta_basic_cs_2016.md),
 [`meta_std_ts_2020`](meta_std_ts_2020.md),
 [`meta_std_ts_2021`](meta_std_ts_2021.md),
 [`meta_std_ts_2022`](meta_std_ts_2022.md),
-[`meta_std_ts_2023`](meta_std_ts_2023.md)
+[`meta_std_ts_2023`](meta_std_ts_2023.md),
+[`meta_std_ts_2024`](meta_std_ts_2024.md),
+[`meta_std_ts_2025`](meta_std_ts_2025.md),
+[`meta_std_ts_2026`](meta_std_ts_2026.md)
