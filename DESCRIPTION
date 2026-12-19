@@ -1,13 +1,13 @@
 Type: Package
 Package: rqog
 Title: Download data from the Quality of Government Institute data
-Version: 0.4.2023
-Date: 2023-04-16
+Version: 0.5.2026
+Date: 2026-12-19
 Authors@R: 
     person("Markus", "Kainu", , "markus.kainu@kapsi.fi", role = c("aut", "cre"))
 Maintainer: Markus Kainu <markus.kainu@kapsi.fi>
 Description: R client for the Quality of Government (QOG) open data.
-    Client can be used to fetch data files <https://qog.pol.gu.se/data>
+    Client can be used to fetch data files <https://www.gu.se/en/quality-government/qog-data>
     and converted into data.frame objects in R.
 License: MIT + file LICENCE
 URL: https://ropengov.github.io/rqog/, https://github.com/rOpenGov/rqog
@@ -35,6 +35,6 @@ VignetteBuilder:
 Encoding: UTF-8
 LazyData: TRUE
 Config/testthat/edition: 3
-X-schema.org-isPartOf: http://ropengov.org/
+X-schema.org-isPartOf: https://ropengov.org/
 X-schema.org-keywords: ropengov
 Config/roxygen2/version: 8.1.2

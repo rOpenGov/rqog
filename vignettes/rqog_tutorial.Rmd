@@ -42,7 +42,7 @@ Quotation from [ Quality of Governance institute website](http://www.qog.pol.gu.
 5. [QoG EU Regional Data](http://www.qog.pol.gu.se/data/datadownloads/qogeuregionaldata/)
 
 
-**rqog**-package provides access to **Basic**, **Standard** and **OECD** datasets through function `read_qog()`. **Standard** data has all the same indicators as in **Basic** data (367 variables) and an additional ~1600 indicators. Both **basic** and **standard** datasets have 194 countries. **OECD** dataset has 1020 indicators from 35 countries. **rqog** uses *longitudinal* datasets by default that have time-series of varying duration from majority of the indicators and countries.
+**rqog**-package provides access to **Basic**, **Standard** and **OECD** datasets through function `read_qog()`. In the 2026 release **Basic** data has `r length(unique(rqog::meta_basic_ts_2026$code))` variables, **Standard** data `r length(unique(rqog::meta_std_ts_2026$code))` variables and **OECD** data `r length(unique(rqog::meta_oecd_ts_2026$code))` variables (time-series versions). **rqog** uses *longitudinal* datasets by default that have time-series of varying duration from majority of the indicators and countries.
 
 Quality of Government Institute provides codebooks for all datasets: 
 
@@ -55,8 +55,8 @@ You consult the codebooks for description of the data and indicators.
 ## Installation
 
 ```{r, eval=FALSE, message=FALSE}
-library(devtools)
-install_github("ropengov/rqog")
+# install.packages("remotes")
+remotes::install_github("ropengov/rqog")
 library(rqog)
 ```
 
@@ -66,7 +66,7 @@ library(rqog)
 
 **Basic Data**
 
-Basic data has a selection of most common indicators, 344 indicators from 211 countries. Below is an example on how to extract data on population and Democracy (Freedom House/Polity) index from BRIC-countries from 1990 to 2010 and to plot it.
+Basic data has a selection of most common indicators. Below is an example on how to extract data on population and Democracy (Freedom House/Polity) index from BRIC-countries from 1990 to 2010 and to plot it.
 
 
 ```{r ExampleBasic, cache=FALSE, message=FALSE,warning=FALSE, eval=TRUE, fig.width=12, fig.height=10}
@@ -106,7 +106,7 @@ ggplot(dat.l, aes(x=year,y=value,color=cname)) +
 
 **Standard data**
 
-Standard data includes 2190 indicators from 211 countries. Below is an example on how to extract data on *Economic Performance*  and *GINI index (World Bank estimate)* from BRIC-countries and plot it.
+Standard data includes the largest selection of indicators. Below is an example on how to extract data on *Economic Performance*  and *GINI index (World Bank estimate)* from BRIC-countries and plot it.
 
 
 ```{r ExampleStandard, cache=FALSE, message=FALSE,warning=FALSE, eval=TRUE, fig.width=12, fig.height=10}
@@ -144,12 +144,12 @@ ggplot(dat.l, aes(x=year,y=value,color=cname)) +
 
 **OECD data**
 
-OECD data includes 1006 variables, but from a smaller number of wealthier countries of 36. In the example below four indicators:
+OECD data covers a smaller number of wealthier countries. In the example below four indicators:
 
-1. Total expenditure on health `oecd_pphlthxp_t1c`
+1. Current health expenditure (% of GDP) `wdi_chexppgdp`
 2. Income inequality: GINI index (World Bank estimate) `wdi_gini`
-3. Gross National Income per Capita `oecd_natinccap_t1`
-4. Adjusted general government debt-to-GDP (excl. unfunded pension liability) `oecd_govdebt_t1`
+3. GNI per capita, PPP (constant 2021 international dollar) `wdi_gnicappppcon2021`
+4. Domestic general government health expenditure (% of GDP) `wdi_dgovhexp`
 
 We will include all the countries and all the years included in the data.
 
@@ -161,7 +161,7 @@ oecd <- read_qog("oecd", "time-series")
 # Subset the data
 dat.l <- oecd %>% 
   # select variables
-  select(cname,year,oecd_pphlthxp_t1c,wdi_gini,oecd_natinccap_t1,oecd_govdebt_t1) %>% 
+  select(cname,year,wdi_chexppgdp,wdi_gini,wdi_gnicappppcon2021,wdi_dgovhexp) %>% 
   # gather to long format
   gather(., var, value, 3:6) %>% 
   # remove NA values
@@ -186,7 +186,7 @@ ggplot(dat.l, aes(x=year,y=value,color=cname)) +
 
 ### Work with metadata and factor indicators
 
-Packages is shipped with seven metadatas for each year (2016-2022) `meta_basic_cs_2022`, `meta_basic_ts_2022`, `meta_std_cs_2022`, `meta_std_ts_2022`, `meta_oecd_cs_2022` and  `meta_oecd_ts_2022`. Data frames are generated from original `spss` versions of data using `tidymetadata::create_metadata()`-function.  
+Package is shipped with six metadata sets for each year (2016-2026), e.g. `meta_basic_cs_2026`, `meta_basic_ts_2026`, `meta_std_cs_2026`, `meta_std_ts_2026`, `meta_oecd_cs_2026` and `meta_oecd_ts_2026`. Data frames for 2024 and later are generated from the original `Stata` versions of data using the `create_metadata()` function of this package (earlier years with `tidymetadata::create_metadata()` from `spss` files). You can create the same metadata for any labelled data yourself with `create_metadata(read_qog(file_format = "dta"))`.  
 
 **Browsing metadata**
 
@@ -194,7 +194,7 @@ You can browse the content by applying `grepl` to `name` column. Let's find indi
 
 ```{r}
 library(rqog)
-meta_basic_ts_2022[grepl("Corruption", meta_basic_ts_2022$name, ignore.case = TRUE),]
+meta_basic_ts_2026[grepl("Corruption", meta_basic_ts_2026$name, ignore.case = TRUE),]
 ```
 
 **Assigning labels to values with metadata**
@@ -202,7 +202,7 @@ meta_basic_ts_2022[grepl("Corruption", meta_basic_ts_2022$name, ignore.case = TR
 The data `rqoq` imports to R is in `.csv`-format without the labels and names shipped together with `spss` or `Stata` formats. As such it is the desired format to work with in R, especially with numeric indicators. However, many of the indicators in QoG are factors meaning that they have discrete values with a corresponding label. You can use the metadatas to assign labels for  values of such indicators. Lets take the `ccp_cc` as an example below and first print the `value` and `label` colums of the data.
 
 ```{r}
-meta_basic_ts_2022 %>% filter(code == "ccp_cc") %>% select(value,label)
+meta_basic_ts_2026 %>% filter(code == "ccp_cc") %>% select(value,label)
 ```
 
 Currently we have basic data in R in an object called `basic`. Lets see the frequencies of each value
@@ -216,13 +216,13 @@ Now, using the metadata with assign values with corresponding labels
 ```{r}
 basic %>% 
   count(ccp_cc) %>% 
-  mutate(ccp_cc_lab = meta_basic_ts_2022[meta_basic_ts_2022$code == "ccp_cc",]$label[match(ccp_cc,meta_basic_ts_2022[meta_basic_ts_2022$code == "ccp_cc",]$value)])
+  mutate(ccp_cc_lab = meta_basic_ts_2026[meta_basic_ts_2026$code == "ccp_cc",]$label[match(ccp_cc,meta_basic_ts_2026[meta_basic_ts_2026$code == "ccp_cc",]$value)])
 ```
 
 So, lets find two factor variables with few more values from the *cross-sectional* data
 
 ```{r}
-meta_basic_cs_2022 %>% 
+meta_basic_cs_2026 %>% 
   filter(class =="factor") %>% 
   group_by(code) %>% 
   summarise(n_of_values = n()) %>% 
@@ -232,7 +232,7 @@ meta_basic_cs_2022 %>%
 Lets take these two factors and summarise the regime types per regions
 
 ```{r}
-meta_basic_cs_2022 %>% 
+meta_basic_cs_2026 %>% 
   filter(code %in% c("ht_region","ht_colonial")) %>% 
   distinct(code, .keep_all = TRUE)
 ```
@@ -249,8 +249,8 @@ plot_d <- basic_cs %>%
   count(ht_colonial) %>%
   ungroup() %>% 
   # label
-  mutate(ht_region_lab = meta_basic_ts_2022[meta_basic_ts_2022$code == "ht_region",]$label[match(ht_region,meta_basic_ts_2022[meta_basic_ts_2022$code == "ht_region",]$value)],
-         ht_colonial_lab = meta_basic_ts_2022[meta_basic_ts_2022$code == "ht_colonial",]$label[match(ht_colonial,meta_basic_ts_2022[meta_basic_ts_2022$code == "ht_colonial",]$value)]) %>% 
+  mutate(ht_region_lab = meta_basic_ts_2026[meta_basic_ts_2026$code == "ht_region",]$label[match(ht_region,meta_basic_ts_2026[meta_basic_ts_2026$code == "ht_region",]$value)],
+         ht_colonial_lab = meta_basic_ts_2026[meta_basic_ts_2026$code == "ht_colonial",]$label[match(ht_colonial,meta_basic_ts_2026[meta_basic_ts_2026$code == "ht_colonial",]$value)]) %>% 
   na.omit()
 head(plot_d)
 
@@ -262,8 +262,8 @@ Then we can create a simple bar plot
 
 ```{r fig.height = 12, fig.width = 12}
 # indicators names from metadata
-ind_name <- unique(meta_basic_cs_2022[meta_basic_cs_2022$code == "ht_colonial",]$name)
-group_name <- unique(meta_basic_cs_2022[meta_basic_cs_2022$code == "ht_region",]$name)
+ind_name <- unique(meta_basic_cs_2026[meta_basic_cs_2026$code == "ht_colonial",]$name)
+group_name <- unique(meta_basic_cs_2026[meta_basic_cs_2026$code == "ht_region",]$name)
 
 ggplot(plot_d, aes(x=ht_colonial_lab,y=n)) + 
   geom_col() + 

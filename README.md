@@ -13,8 +13,8 @@ status](https://www.r-pkg.org/badges/version/rqog)](https://CRAN.R-project.org/p
 <!-- badges: end -->
 
 Download the latest and archived datasets from the [Quality of
-Government Institute](https://qog.pol.gu.se/data) using the function
-`read_qog()`. See
+Government Institute](https://www.gu.se/en/quality-government/qog-data)
+using the function `read_qog()`. See
 [`?read_qog`](http://ropengov.github.io/rqog/reference/read_qog.html)
 for help, [package
 vignette](http://ropengov.github.io/rqog/articles/rqog_tutorial.html)
@@ -41,10 +41,17 @@ dat <- read_qog(which_data = "standard", data_type = "time-series")
 
 ``` r
 library(rqog)
-meta_std_ts_2023[grepl("human development", meta_std_ts_2023$name, ignore.case = TRUE),]
+meta_std_ts_2026[grepl("human development", meta_std_ts_2026$name, ignore.case = TRUE),]
 #>          code                    name value label   class
-#> 1416  iiag_hd       Human Development    NA  <NA> numeric
-#> 1875 undp_hdi Human Development Index    NA  <NA> numeric
+#> 1341  iiag_hd Human Development Score    NA  <NA> numeric
+#> 1645 undp_hdi Human Development Index    NA  <NA> numeric
+```
+
+**Create metadata from labelled data**
+
+``` r
+d <- read_qog(which_data = "basic", data_type = "cross-sectional", file_format = "dta")
+meta <- create_metadata(d)
 ```
 
 **Plot an indicator**
@@ -57,9 +64,16 @@ ggplot(dat[!is.na(dat$undp_hdi),],
   theme(legend.position = "none")
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
 
-Copyright (C) 2012-2023 Markus Kainu <markus.kainu@kapsi.fi>.
+## AI assistance
+
+Parts of the 2026 update (version 0.5.2026) were developed with assistance
+from AI models, including Anthropic's Claude, QWEN4 35B-A3B, and DeepSeek
+V4.1 Flash 1214. The package is maintained by its human authors and remains
+released under the MIT licence.
+
+Copyright (C) 2012-2026 Markus Kainu <markus.kainu@kapsi.fi>.
 MIT-licence.
 
 ## Disclaimer
