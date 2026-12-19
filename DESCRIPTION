@@ -14,20 +14,27 @@ URL: https://ropengov.github.io/rqog/, https://github.com/rOpenGov/rqog
 BugReports: https://github.com/rOpenGov/rqog/issues
 Depends:
     R (>= 3.5.0)
-Imports: 
-    ggplot2,
+Imports:
     glue,
     haven,
-    readxl,
-    tidyr
-Suggests: 
+    readxl
+Suggests:
+    bslib,
     dplyr,
+    ggplot2,
     knitr,
-    rmarkdown
+    metathis,
+    rmarkdown,
+    shiny,
+    shinycssloaders,
+    shinyWidgets,
+    testthat (>= 3.0.0),
+    tidyr
 VignetteBuilder: 
     knitr
 Encoding: UTF-8
 LazyData: TRUE
+Config/testthat/edition: 3
 X-schema.org-isPartOf: http://ropengov.org/
 X-schema.org-keywords: ropengov
 Config/roxygen2/version: 8.1.2

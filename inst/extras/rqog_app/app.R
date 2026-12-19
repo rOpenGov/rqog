@@ -13,13 +13,13 @@ valid_years <- 2016:as.integer(substr(Sys.Date(), 1, 4))
 dsets <- data(package = "rqog")$result[, c("Title", "Item")] %>% as_tibble()
 val_dsets <- dsets$Item
 names(val_dsets) <- gsub("Metadata for | Quality of Government institute", "", dsets$Title)
-val_dsets < sort(names(val_dsets), decreasing = TRUE)
+val_dsets <- val_dsets[order(names(val_dsets), decreasing = TRUE)]
 
-ui <- fluidPage(lang = "fi",
+ui <- fluidPage(lang = "en",
                 title = "rqog browser",
                 tags$head(tags$link(rel="shortcut icon", href="favicon.ico")),
                 meta() %>% 
-                  meta_description(description = "geofi-selain") %>% 
+                  meta_description(description = "rqog browser: browse quality of government data in browser") %>% 
                   meta_social(
                     title = "rqog browser",
                     description = "rqog browser: browse quality of government data in browser",
@@ -45,9 +45,9 @@ ui <- fluidPage(lang = "fi",
   }")),
                 tags$html(HTML('
     <nav class="navbar navbar-light sticky-top navbar-xyz">
-      <a class="navbar-brand" role="brand" href = "https://ropengov.github.io/rqog/"><img src = "https://ropengov.github.io/rqog/reference/figures/logo.png" style = "height: 35px; padding-right: 0px;" alt = "Kompassi"></a>
+      <a class="navbar-brand" role="brand" href = "https://ropengov.github.io/rqog/"><img src = "https://ropengov.github.io/rqog/reference/figures/logo.png" style = "height: 35px; padding-right: 0px;" alt = "rqog logo"></a>
       <div class = "lead">rqog browser</div>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Avaa valikko">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Open menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div role = "navigation" class="collapse navbar-collapse justify-content-between" id="navbarResponsive">
@@ -75,7 +75,7 @@ ui <- fluidPage(lang = "fi",
                            " metadata and completeness of variables and timeseries."),
                     tags$p("Analytical tools are available at ", tags$a(href = "https://www.gu.se/en/quality-government/qog-data/visualization-tools", "QoG-website"),"."),
                     tags$hr(),
-                    tags$p("(C) Markus Kainu 2011-2023"),
+                    tags$p(paste0("(C) Markus Kainu 2011-", format(Sys.Date(), "%Y"))),
                     tags$a(href = "https://github.com/rOpenGov/rqog/blob/master/inst/extras/rqog_app/app.R", 
                            tags$code("Source code at Github"))
                     ),
@@ -83,7 +83,7 @@ ui <- fluidPage(lang = "fi",
                     selectInput("value_dataset",
                                 "Pick dataset:",
                                 choices = val_dsets,
-                                selected = "2022 Standard Data - cross-sectional"),  
+                                selected = paste0("meta_std_cs_", max(as.integer(sub(".*_", "", val_dsets))))),  
                     pickerInput('value_variable', 
                                    label = "Pick variable:", 
                                    choices = NULL, multiple = TRUE),

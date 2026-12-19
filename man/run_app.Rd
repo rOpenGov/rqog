@@ -7,10 +7,13 @@
 run_app()
 }
 \description{
-Run an on-board Shiny app to browse the metadata and data availability of Quality of government data
+The app needs the packages \pkg{shiny}, \pkg{bslib}, \pkg{dplyr},
+\pkg{tidyr}, \pkg{shinycssloaders}, \pkg{shinyWidgets} and \pkg{metathis}.
 }
 \examples{
-# run_app()
+\dontrun{
+run_app()
+}
 }
 \author{
 Markus Kainu <markus.kainu(at)kapsi.fi>
