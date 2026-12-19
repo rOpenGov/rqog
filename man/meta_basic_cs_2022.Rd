@@ -5,7 +5,7 @@
 \alias{meta_basic_cs_2022}
 \title{Metadata for 2022 Quality of Government institute Basic Data - cross-sectional}
 \format{
-A data frame with 465 rows and five columns 
+A data frame with 465 rows and five columns
 \describe{
    \item{code}{Indicator code in data}
    \item{name}{Name of the indicator}
@@ -18,11 +18,11 @@ A data frame with 465 rows and five columns
 meta_basic_cs_2022
 }
 \description{
-Generated automatically from spss-version of Quality of Government Basic data using \code{tidymetadata::create_metadata()} function. 
+Generated automatically from the SPSS (sav) version of Quality of Government Basic data using \code{tidymetadata::create_metadata()} function.
 Formatted in tidy-format with row per each value of an indicator. Numeric indicators have a single row per indicator.
 }
 \seealso{
-Other datasets: 
+Other datasets:
 \code{\link{meta_basic_cs_2016}},
 \code{\link{meta_basic_cs_2017}},
 \code{\link{meta_basic_cs_2018}},
@@ -30,6 +30,9 @@ Other datasets:
 \code{\link{meta_basic_cs_2020}},
 \code{\link{meta_basic_cs_2021}},
 \code{\link{meta_basic_cs_2023}},
+\code{\link{meta_basic_cs_2024}},
+\code{\link{meta_basic_cs_2025}},
+\code{\link{meta_basic_cs_2026}},
 \code{\link{meta_basic_ts_2016}},
 \code{\link{meta_basic_ts_2017}},
 \code{\link{meta_basic_ts_2018}},
@@ -38,6 +41,9 @@ Other datasets:
 \code{\link{meta_basic_ts_2021}},
 \code{\link{meta_basic_ts_2022}},
 \code{\link{meta_basic_ts_2023}},
+\code{\link{meta_basic_ts_2024}},
+\code{\link{meta_basic_ts_2025}},
+\code{\link{meta_basic_ts_2026}},
 \code{\link{meta_oecd_cs_2016}},
 \code{\link{meta_oecd_cs_2017}},
 \code{\link{meta_oecd_cs_2018}},
@@ -46,6 +52,9 @@ Other datasets:
 \code{\link{meta_oecd_cs_2021}},
 \code{\link{meta_oecd_cs_2022}},
 \code{\link{meta_oecd_cs_2023}},
+\code{\link{meta_oecd_cs_2024}},
+\code{\link{meta_oecd_cs_2025}},
+\code{\link{meta_oecd_cs_2026}},
 \code{\link{meta_oecd_ts_2016}},
 \code{\link{meta_oecd_ts_2017}},
 \code{\link{meta_oecd_ts_2018}},
@@ -54,6 +63,9 @@ Other datasets:
 \code{\link{meta_oecd_ts_2021}},
 \code{\link{meta_oecd_ts_2022}},
 \code{\link{meta_oecd_ts_2023}},
+\code{\link{meta_oecd_ts_2024}},
+\code{\link{meta_oecd_ts_2025}},
+\code{\link{meta_oecd_ts_2026}},
 \code{\link{meta_std_cs_2016}},
 \code{\link{meta_std_cs_2017}},
 \code{\link{meta_std_cs_2018}},
@@ -62,6 +74,9 @@ Other datasets:
 \code{\link{meta_std_cs_2021}},
 \code{\link{meta_std_cs_2022}},
 \code{\link{meta_std_cs_2023}},
+\code{\link{meta_std_cs_2024}},
+\code{\link{meta_std_cs_2025}},
+\code{\link{meta_std_cs_2026}},
 \code{\link{meta_std_ts_2016}},
 \code{\link{meta_std_ts_2017}},
 \code{\link{meta_std_ts_2018}},
@@ -69,7 +84,10 @@ Other datasets:
 \code{\link{meta_std_ts_2020}},
 \code{\link{meta_std_ts_2021}},
 \code{\link{meta_std_ts_2022}},
-\code{\link{meta_std_ts_2023}}
+\code{\link{meta_std_ts_2023}},
+\code{\link{meta_std_ts_2024}},
+\code{\link{meta_std_ts_2025}},
+\code{\link{meta_std_ts_2026}}
 }
 \concept{datasets}
 \keyword{datasets}

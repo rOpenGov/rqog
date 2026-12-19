@@ -6,3 +6,4 @@
 ^_pkgdown\.yaml$
 ^doc$
 ^Meta$
+^data-raw$

@@ -5,45 +5,49 @@
 \title{Retrieve and Read Quality of Government Institute data in R}
 \usage{
 read_qog(
-  which_data = "basic",
-  data_type = "time-series",
-  year = 2023,
+  which_data = c("basic", "standard", "std", "oecd"),
+  data_type = c("time-series", "cross-sectional"),
+  year = .qog_latest_year,
   data_dir = NULL,
-  file_format = "csv",
+  file_format = c("csv", "dta", "sav", "xlsx"),
   download_only = FALSE,
   cache = TRUE,
   update_cache = FALSE
 )
 }
 \arguments{
-\item{which_data}{A string. Specify the name of the QoG data set to retrieve. Currently available \code{"basic"}, \code{"standard"}, \code{"oecd"} or \code{"social_policy"}.}
+\item{which_data}{A string. Specify the name of the QoG data set to retrieve. Currently available \code{"basic"}, \code{"standard"} (or \code{"std"}) or \code{"oecd"}.}
 
-\item{data_type}{A string. Specify whether you want cross-sectional or time-series QoG data set to retrieve. Currently available \code{"cross-sectional"} or \code{"time-series"}.}
+\item{data_type}{A string. Specify whether you want cross-sectional or time-series QoG data set to retrieve. Currently available \code{"time-series"} or \code{"cross-sectional"}.}
 
-\item{year}{numeric. Specify the year of the dataset. Year refers to the publication year of the dataset not the year of a particular data point. Default \code{2019}}
+\item{year}{numeric. Specify the year of the dataset. Year refers to the publication year of the dataset not the year of a particular data point. Defaults to the latest release year (currently \code{2026}).}
 
 \item{data_dir}{a path to a cache directory. The directory have to exist.
 The \code{NULL} (default) uses and creates
 'rqog' directory in the temporary directory from
 \code{\link{tempdir}}.}
 
-\item{file_format}{A string. Specify the file format you want to download and import. Currently available \code{"csv"},\code{"dta"}, \code{"sav"} or \code{"xlsx"}.}
+\item{file_format}{A string. Specify the file format you want to download and import. Currently available \code{"csv"}, \code{"dta"}, \code{"sav"} or \code{"xlsx"}. Note that only \code{"dta"} files of recent releases contain variable and value labels.}
 
 \item{download_only}{a logical whether to only download and save the dataset and skip importing in R.  Default is \code{FALSE}.}
 
 \item{cache}{a logical whether to do caching. Default is \code{TRUE}.}
 
-\item{update_cache}{a locigal whether to update cache. Default is \code{FALSE}.}
+\item{update_cache}{a logical whether to update cache. Default is \code{FALSE}.}
 }
 \value{
-data.frame
+A \code{data.frame} for \code{"csv"}, a tibble for \code{"dta"},
+  \code{"sav"} and \code{"xlsx"}. With \code{download_only = TRUE} the
+  path of the downloaded file, invisibly.
 }
 \description{
-Download data from Quality of Government Institute Basic data at
-\url{http://www.qog.pol.gu.se/data/}
+Download data from the Quality of Government Institute at
+\url{https://www.qogdata.pol.gu.se/data/}
 }
 \examples{
-# dat <- read_qog(which_data = "basic", year = 2019, data_dir="data")
+\dontrun{
+dat <- read_qog(which_data = "basic", year = 2026)
+}
 }
 \author{
 Markus Kainu <markus.kainu(at)kapsi.fi>
