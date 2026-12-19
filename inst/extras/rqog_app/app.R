@@ -151,6 +151,7 @@ server <- function(input, output, session) {
     funk <- eventReactive({
       input$button
     }, {
+      req(input$value_dataset, input$value_variable)
       datavalue <- input$value_dataset
       # datavalue <- "meta_basic_ts_2021"
       datavalue_nchar <- nchar(datavalue)
@@ -171,17 +172,16 @@ server <- function(input, output, session) {
       } 
       
       dtemp <- read_qog(which_data = data_name, data_type = data_type, year = val_year)
-      if (data_type == "cross-sectional"){
-        dtemp[,c("ccode","cname","version",input$value_variable)]
-        # dtemp[,c("ccode","cname","version","atop_number","bci_bci")]
+      base_cols <- c("ccode", "cname",
+                     if (data_type == "time-series") "year",
+                     "version")
+      base_cols <- intersect(base_cols, names(dtemp))
+      cols <- unique(c(base_cols, input$value_variable))
+      cols <- intersect(cols, names(dtemp))
+      if (data_type == "cross-sectional") {
+        dtemp[, cols, drop = FALSE]
       } else {
-        dtemp2 <- dtemp[,c("ccode","cname","year","version",input$value_variable)] 
-        # pivot_longer(dtemp2, 
-        #              names_to = "variable", 
-        #              values_to = "value", 
-        #              cols = 5:ncol(dtemp2)) %>% 
-        #   na.omit() %>% 
-        # pivot_wider(names_from = year, values_from = value) %>% 
+        dtemp2 <- dtemp[, cols, drop = FALSE]
         arrange(dtemp2, cname, year)
       }
       
@@ -220,21 +220,24 @@ server <- function(input, output, session) {
       # define data type
       if (grepl("ts", datavalue)){
         data_type <- "time-series"
-        base_vars <- '"ccode","year","cname","version"'
+        base_names <- c("ccode", "cname", "year", "version")
       } else {
         data_type <- "cross-sectional"
-        base_vars <- '"ccode","cname","version"'
+        base_names <- c("ccode", "cname", "version")
       } 
-      user_vars <- paste0(input$value_variable, collapse = '","')
+      metad <- get(datavalue)
+      base_names <- intersect(base_names, metad$code)
+      base_vars <- paste0('"', base_names, '"', collapse = ",")
+      user_vars <- paste0(setdiff(input$value_variable, base_names), collapse = '","')
+      select_vars <- if (nzchar(user_vars)) paste0(base_vars, ',"', user_vars, '"') else base_vars
       
       code <- glue('
-      # remotes::install_github(""ropegov/rqog")
+      # remotes::install_github("ropengov/rqog")
       library(rqog)
       df_qog <- read_qog(which_data = "{data_name}", 
                     data_type = "{data_type}", 
                     year = {val_year})
-      df_qog_subset <- df_qog[,c({base_vars},
-                                  "{user_vars}")]
+      df_qog_subset <- df_qog[,c({select_vars})]
       head(df_qog_subset)')
       return(code)
     })
