@@ -9,8 +9,9 @@ vignette](http://ropengov.github.io/rqog/articles/rqog_tutorial.md) for
 more examples.
 
 The package also contains a Shiny app
-([`run_app()`](reference/run_app.md)) for browsing metadata and data. It
-is available online at
+([`run_app()`](reference/run_app.md)) for browsing metadata and data
+locally. A separate web app for displaying the data, maintained by the
+package author, is available at
 [app.vaphana.com/rqog](https://app.vaphana.com/rqog/). For a selection
 of web apps provided by the Quality of Government Institute itself, see
 [the QoG data page](https://www.gu.se/en/quality-government/qog-data).
